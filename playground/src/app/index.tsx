@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import Form from "./form";
+import Input from "./input";
 
 export default function Index() {
   return (
@@ -8,9 +8,10 @@ export default function Index() {
         flex: 1,
         alignItems: "center",
         justifyContent: "center",
+        backgroundColor: "green",
       }}
     >
-      <Form />
+      <Input />
     </View>
   );
 }
