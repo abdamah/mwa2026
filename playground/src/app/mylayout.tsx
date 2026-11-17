@@ -1,9 +1,10 @@
 import { StyleSheet, Text, View } from "react-native";
 
-const Layout = () => {
+const MyLayout = () => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Layout</Text>
+      <Text style={styles.text}>MyLayout</Text>
+
       <Text style={styles.text}>DOM</Text>
     </View>
   );
@@ -11,21 +12,19 @@ const Layout = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "green",
-    borderRadius: 10,
+    backgroundColor: "red",
     width: 300,
     height: 300,
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
-    gap: 100,
+    gap: 10,
+    borderRadius: 16,
   },
   text: {
-    color: "blue",
+    color: "white",
     fontSize: 34,
-    fontStyle: "italic",
-    fontWeight: "900",
   },
 });
 
-export default Layout;
+export default MyLayout;
