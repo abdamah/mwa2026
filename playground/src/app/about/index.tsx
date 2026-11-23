@@ -21,7 +21,7 @@ const AboutScreen = () => {
           color: "blue",
         }}
       >
-        About Screen for routing test.
+        About Screen fokjdfafkl;jaslfjdsaklfjr routing test.
       </Text>
     </View>
   );

@@ -1,17 +1,17 @@
 import { View } from "react-native";
-import MyInput from "./myinput";
+import InputText from "./inputtext";
 
 export default function Index() {
   return (
     <View
       style={{
-        flex: 2,
+        flex: 1,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#8A8AFF",
       }}
     >
-      <MyInput />
+      <InputText />
     </View>
   );
 }
