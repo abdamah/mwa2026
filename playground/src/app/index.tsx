@@ -1,19 +1,23 @@
 import { useState } from "react";
-import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
-
-//GENERIC->TEMPLATE
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function Index() {
   const [username, setUsername] = useState("");
-  const [passsword, setPassword] = useState("");
+  const [password, setPassword] = useState("");
 
-  // console.log("username: ", username);
-  // console.log("passsword: ", passsword);
-
-  const handleLogin = () => {
-    if (username.includes("a") && passsword === "abc123")
-      Alert.alert("Login successfully!");
-    else Alert.alert("Error");
+  const handleSubmit = () => {
+    if (username.includes("@") && password == "abc123") {
+      Alert.alert("Success!!!!");
+      setUsername("");
+      setPassword("");
+    } else Alert.alert("Failed!!!!");
   };
 
   return (
@@ -26,57 +30,109 @@ export default function Index() {
         gap: 30,
       }}
     >
-      <TextInput
+      <Input
         placeholder="Enter your username"
         value={username}
-        onChangeText={setUsername}
-        autoCapitalize="none"
-        autoCorrect={false}
-        style={{
-          width: 300,
-          height: 40,
-          backgroundColor: "#fff",
-          borderRadius: 16,
-          fontSize: 18,
-          paddingHorizontal: 10,
-        }}
+        onChangeValue={setUsername}
+        capitalize="none"
+        secure={false}
       />
-      {/***Password */}
-      <TextInput
+
+      {/*** ut passsord */}
+      <Input
         placeholder="Enter your password"
-        value={passsword}
-        onChangeText={setPassword}
-        secureTextEntry={true}
-        style={{
-          width: 300,
-          height: 40,
-          backgroundColor: "#fff",
-          borderRadius: 16,
-          fontSize: 18,
-          paddingHorizontal: 10,
-        }}
+        value={password}
+        onChangeValue={setPassword}
+        capitalize="none"
+        secure={true}
       />
 
       <TouchableOpacity
         style={{
-          justifyContent: "center",
-          alignItems: "center",
           width: 300,
           height: 40,
           borderRadius: 16,
           backgroundColor: "blue",
+          justifyContent: "center",
+          alignItems: "center",
         }}
-        onPress={handleLogin}
+        onPress={handleSubmit}
       >
         <Text
           style={{
-            fontSize: 18,
             color: "#fff",
+            fontSize: 18,
           }}
         >
-          Log In
+          Submit
         </Text>
       </TouchableOpacity>
     </View>
   );
 }
+
+interface InputTextProps {
+  value?: string;
+  onChangeValue?: (value: string) => void;
+  placeholder?: string;
+}
+
+const InputText = ({ value, placeholder, onChangeValue }: InputTextProps) => {
+  return (
+    <TextInput
+      style={{
+        width: 300,
+        height: 40,
+        borderRadius: 16,
+        backgroundColor: "#fff",
+        fontSize: 18,
+        paddingHorizontal: 10,
+      }}
+      placeholder={placeholder}
+      value={value}
+      onChangeText={onChangeValue}
+      secureTextEntry={true}
+    />
+  );
+};
+
+type InputProps = {
+  value: string;
+  onChangeValue: (value: string) => void;
+  placeholder?: string;
+  secure?: boolean;
+  capitalize: "none";
+  correct?: boolean;
+};
+
+const Input = ({
+  value,
+  onChangeValue,
+  placeholder,
+  secure,
+  capitalize,
+  correct,
+}: InputProps) => {
+  return (
+    <TextInput
+      style={styles.input}
+      value={value}
+      onChangeText={onChangeValue}
+      secureTextEntry={secure}
+      autoCapitalize={capitalize}
+      autoCorrect={correct}
+      placeholder={placeholder}
+    />
+  );
+};
+
+const styles = StyleSheet.create({
+  input: {
+    width: 350,
+    height: 60,
+    borderRadius: 18,
+    backgroundColor: "#fff",
+    paddingHorizontal: 16,
+    fontSize: 24,
+  },
+});
