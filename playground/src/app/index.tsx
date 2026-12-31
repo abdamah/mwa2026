@@ -9,6 +9,24 @@ import {
   View,
 } from "react-native";
 
+//sync funciton
+
+const add = (a: number, b: number) => a + b;
+console.log(add(2, 3));
+
+const sum = async (a: number, b: number): Promise<number> => a + b;
+
+//async->await
+const main = async () => {
+  const result = await sum(3, 5);
+  console.log(result);
+};
+main();
+
+//then and catch
+
+sum(6, 4).then((s) => console.log(s));
+
 interface Task {
   id: number;
   title: string;
